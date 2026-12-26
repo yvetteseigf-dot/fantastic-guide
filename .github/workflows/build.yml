@@ -12,8 +12,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
-      - run: gradle build
+      - run: |
+          for z in *.zip; do if [ -f "$z" ]; then unzip -oq "$z"; fi; done
+          f=$(find . -name settings.gradle | head -1)
+          if [ -z "$f" ]; then echo "Source not found"; ls -R; exit 1; fi
+          cd "$(dirname "$f")"
+          gradle build
       - uses: actions/upload-artifact@v4
         with:
           name: optic-client
-          path: build/libs/*.jar
+          path: '**/build/libs/*.jar'
