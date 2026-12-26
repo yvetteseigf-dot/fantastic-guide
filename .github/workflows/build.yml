@@ -13,12 +13,11 @@ jobs:
         with:
           gradle-version: '8.10.2'
       - run: |
-          for z in *.zip; do if [ -f "$z" ]; then unzip -oq "$z"; fi; done
-          f=$(find . -name settings.gradle | head -1)
-          if [ -z "$f" ]; then echo "Source not found"; ls -R; exit 1; fi
-          cd "$(dirname "$f")"
+          if [ ! -f optic-client-1214-67hvh.zip ]; then echo "67hvh zip missing"; ls; exit 1; fi
+          unzip -q optic-client-1214-67hvh.zip -d fresh
+          cd fresh/optic-client-1214
           gradle build
       - uses: actions/upload-artifact@v4
         with:
-          name: optic-client
-          path: '**/build/libs/*.jar'
+          name: optic-client-67hvh
+          path: fresh/optic-client-1214/build/libs/*.jar
